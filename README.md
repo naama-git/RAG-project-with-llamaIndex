@@ -5,7 +5,7 @@
 
 הייחודיות של המערכת טמונה בשילוב של שני ערוצי מידע:
 1.  **חיפוש סמנטי (Vector Store):** שימוש ב-Pinecone לאחזור מידע מתוך טקסט חופשי ומאמרים.
-2.  **נתונים מובנים (Structured Data):** חילוץ נתונים למסד נתונים MongoDB ושאילתת נתונים ספציפיים, טבלאות וסטטיסטיקות.
+2.  **נתונים מובנים (Structured Data):** חילוץ נתונים למסד נתונים MongoDB ושאילתת נתונים ספציפיים.
 
 ---
 
@@ -18,16 +18,20 @@
 * **Ingestion:** קריאת הנתונים והכנתם.
 * **Pinecone Engine:** יצירת מנוע השאילתות הסמנטי.
 
-![ingestion](./workflows_drowings/ingestion.png)
-![pinecone_engine](./workflows_drowings/pinecone_query.png)
+<p align="center">
+  <img src="./workflows_drowings/ingestion.png" width="45%" />
+  <img src="./workflows_drowings/pinecone_query.png" width="45%" />
+</p>
 
 ### 2. מסלול המידע המובנה (Structured Data)
 במסלול זה, המערכת משתמשת ב-LLM כדי לחלץ ישויות, החלטות ונתונים טכניים מתוך הטקסט ושומרת אותם כנתונים מובנים ב-MongoDB.
 * **Extractor Workflow:** תהליך החילוץ והגדרת הסכימה.
 * **Mongo Engine:** יצירת מנוע המאפשר שאילתות מורכבות על הנתונים שחולצו.
 
-![extractor](./workflows_drowings/exctractor_workflow.png)
-![mongo_engine](./workflows_drowings/mongo_query_workflow.png)
+<p align="center">
+  <img src="./workflows_drowings/exctractor_workflow.png" width="45%" />
+  <img src="./workflows_drowings/mongo_query_workflow.png" width="45%" />
+</p>
 ---
 
 ## טכנולוגיות
@@ -74,7 +78,7 @@
     ```bash
     python main.py
     ```
-המערכת תבצע אינדוקציה של הנתונים ותפעיל ממשק Gradio בכתובת המקומית.
+המערכת תפעיל ממשק Gradio בכתובת המקומית.
 
 ---
 
