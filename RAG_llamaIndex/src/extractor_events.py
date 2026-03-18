@@ -32,10 +32,9 @@ class ExtractedData(Event):
 
 class ExtractorWorkflow(Workflow):
 
-    def __init__(self, collection, mongo_db, llm, **kwargs):
+    def __init__(self, collection, llm, **kwargs):
         super().__init__(**kwargs)
         self.collection = collection
-        self.mongo_db=mongo_db
         self.llm = llm
         
         

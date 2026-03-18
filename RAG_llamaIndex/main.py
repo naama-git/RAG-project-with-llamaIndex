@@ -15,6 +15,8 @@ from llama_index.core.tools import QueryEngineTool
 from llama_index.core.query_engine import RouterQueryEngine
 from llama_index.core.selectors import LLMSingleSelector
 from src.mongo_query_events import MongoQueryWorkflow
+from llama_index.core.workflow import Workflow
+from llama_index.utils.workflow import draw_all_possible_flows
 from dotenv import load_dotenv
 
 from src.config import init_app_settings
@@ -59,6 +61,7 @@ async def initialize_system():
 
     # run ingestion
     ingestion = IngestionWorkflow(timeout=120)
+    draw_all_possible_flows(ingestion, "ingestion_workflow.html")
     index = await ingestion.run(data_path="./data")
 
     if index is None:
@@ -66,6 +69,7 @@ async def initialize_system():
 
     # build pinecone query engine via workflow
     qe_workflow = AgentWorkFlow(timeout=30)
+    draw_all_possible_flows(qe_workflow, "pinecone_query_workflow.html")
     pinecone_query_engine = await qe_workflow.run(index=index, top_k=7)
 
     if(pinecone_query_engine is None):
@@ -80,11 +84,13 @@ async def initialize_system():
     collection = db[collection_name]
 
     # data extraction
-    extractor=ExtractorWorkflow(timeout=120, llm=llm, mongo_collection=collection )
+    extractor=ExtractorWorkflow(timeout=120, llm=llm, collection=collection )
+    draw_all_possible_flows(extractor, "extractor_workflow.html")
     schemaId=await extractor.run(data_path="./data")
 
     # build query enine
     mongo_wf = MongoQueryWorkflow(mongo_collection=collection, llm=llm)
+    draw_all_possible_flows(mongo_wf, "mongo_query_workflow.html")
     mongo_query_engine = MongoWorkflowEngine(workflow=mongo_wf, schema_id=schemaId)
    
     if(mongo_query_engine is None):
